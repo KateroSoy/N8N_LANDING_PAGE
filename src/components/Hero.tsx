@@ -2,80 +2,88 @@ import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import Badge from './ui/Badge';
 import Button from './ui/Button';
+import { motion } from 'framer-motion';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative bg-white py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      {/* Background Grid - CSS Only approach for simplicity */}
+      <div className="absolute inset-0 z-0 bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+
+      {/* Ambient Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-green-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="flex flex-col items-center text-center">
           {/* Badge */}
-          <Badge tone="info" className="mb-6">
-            GRATIS TEMPLATE ANALISIS UNTUK PRODUK 6000+ TEMPLATE
-          </Badge>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            <Badge tone="info" className="mb-8">
+              GRATIS: 7000+ N8N TEMPLATES
+            </Badge>
+          </motion.div>
 
           {/* Headline */}
-          <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            Bangun otomasi n8n tanpa ribet &{' '}
-            <span className="text-green-600">tanpa coding</span>
-          </h1>
+          <motion.h1
+            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white tracking-tighter leading-none mb-8 max-w-5xl"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            Bangun otomasi <br className="hidden md:block" /> tanpa <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">coding</span>.
+          </motion.h1>
 
           {/* Subheadline */}
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Paket berisi <strong>6000+ template n8n</strong> siap pakai. Hemat waktu, kurangi pekerjaan berulang, 
-            dan tingkatkan produktivitas untuk bisnis maupun kebutuhan pribadi.
-          </p>
+          <motion.p
+            className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            Akses <strong>7000+ template n8n</strong> siap pakai. Hemat waktu dan tingkatkan produktivitas bisnis Anda secara instan.
+          </motion.p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="https://lynk.id/katero/pmd92j85d7kp/checkout" target="_blank" rel="noopener noreferrer">
-              <Button variant="primary" size="lg" icon={<ArrowRight size={20} />}>
-                Dapatkan 6000+ Template
+          <motion.div
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full sm:w-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <a href="https://lynk.id/katero/pmd92j85d7kp/checkout" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto" icon={<ArrowRight size={20} />}>
+                Dapatkan Akses
               </Button>
             </a>
-            <Button variant="ghost" size="lg" icon={<Play size={20} />}>
-              Lihat Demo
-            </Button>
-          </div>
+            <a href="#demo" className="w-full sm:w-auto">
+              <Button variant="ghost" size="lg" className="w-full sm:w-auto" icon={<Play size={20} />}>
+                Lihat Demo
+              </Button>
+            </a>
+          </motion.div>
 
-          {/* Trust indicators */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-gray-500">
-            <span className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              Update mingguan
-            </span>
-            <span className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-              Sekali bayar
-            </span>
-            <span className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-              Panduan lengkap
-            </span>
-          </div>
-        </div>
-
-        {/* Hero visual placeholder */}
-        <div className="mt-16 lg:mt-20">
-          <div className="relative mx-auto max-w-4xl">
-            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
-              <div className="grid grid-cols-3 gap-4 items-center">
-                <div className="bg-blue-100 rounded-lg p-4 text-center">
-                  <div className="w-8 h-8 bg-blue-600 rounded mx-auto mb-2"></div>
-                  <p className="text-sm font-medium">Trigger</p>
-                </div>
-                <div className="flex justify-center">
-                  <ArrowRight className="text-gray-400" />
-                </div>
-                <div className="bg-green-100 rounded-lg p-4 text-center">
-                  <div className="w-8 h-8 bg-green-600 rounded mx-auto mb-2"></div>
-                  <p className="text-sm font-medium">Action</p>
-                </div>
+          {/* Stats / Trust */}
+          <motion.div
+            className="mt-20 pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 text-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.6 }}
+          >
+            {[
+              { label: 'Templates', value: '7000+' },
+              { label: 'Happy Users', value: '1.2k+' },
+              { label: 'Time Saved', value: '1000h' },
+              { label: 'Support', value: '24/7' },
+            ].map((stat, i) => (
+              <div key={i}>
+                <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-sm text-gray-500 uppercase tracking-widest">{stat.label}</div>
               </div>
-              <p className="text-center text-gray-600 mt-4 text-sm">
-                Contoh: workflow n8n siap pakai dari 6000+ template
-              </p>
-            </div>
-          </div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

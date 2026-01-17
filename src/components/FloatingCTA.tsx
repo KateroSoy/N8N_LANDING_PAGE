@@ -20,7 +20,7 @@ const FloatingCTA: React.FC = () => {
     <div className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
       <div className="bg-green-600 text-white rounded-lg shadow-lg p-4 flex items-center justify-between">
         <div>
-          <p className="font-semibold text-sm">6000+ Template n8n</p>
+          <p className="font-semibold text-sm">7000+ Template n8n</p>
           <p className="text-xs opacity-90">Sekali bayar, update selamanya</p>
         </div>
         <button className="bg-white text-green-600 px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 hover:bg-gray-50 transition-colors">

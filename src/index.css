@@ -3,69 +3,68 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
   }
-  
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
   body {
-    font-family: 'Inter', sans-serif;
+    @apply bg-background text-primary antialiased selection:bg-white selection:text-black;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight;
   }
 }
 
 @layer utilities {
-  .animate-fade-in {
-    animation: fade-in 0.6s ease-out;
+  .text-balance {
+    text-wrap: balance;
   }
-  
-  .animate-count-up {
-    animation: count-up 2s ease-out;
+
+  .clip-text-image {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .flex-center {
+    @apply flex items-center justify-center;
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes count-up {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Smooth focus styles */
-*:focus {
-  outline: 2px solid #16A34A;
-  outline-offset: 2px;
-}
-
-/* Custom scrollbar */
+/* Custom Scrollbar - Minimal */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  @apply bg-background;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  @apply bg-surface rounded-full hover:bg-neutral-700 transition-colors;
 }

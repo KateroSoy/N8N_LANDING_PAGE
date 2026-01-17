@@ -15,18 +15,18 @@ const FinalCTA: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="https://lynk.id/katero/pmd92j85d7kp/checkout" target="_blank" rel="noopener noreferrer">
-            <Button 
-              variant="primary" 
-              size="lg" 
+            <Button
+              variant="primary"
+              size="lg"
               icon={<ArrowRight size={20} />}
               className="bg-green-600 hover:bg-green-700"
             >
-              Dapatkan 6000+ Template
+              Dapatkan 7000+ Template
             </Button>
           </a>
-          <Button 
-            variant="ghost" 
-            size="lg" 
+          <Button
+            variant="ghost"
+            size="lg"
             icon={<Play size={20} />}
             className="text-white border-white hover:bg-white hover:text-gray-900"
           >

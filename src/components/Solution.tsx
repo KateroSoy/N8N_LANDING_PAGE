@@ -17,7 +17,7 @@ const Solution: React.FC = () => {
             <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4">
               <Download className="w-6 h-6 text-green-600" />
             </div>
-            <h3 className="font-semibold text-gray-900 mb-2">6000+ workflow n8n</h3>
+            <h3 className="font-semibold text-gray-900 mb-2">7000+ workflow n8n</h3>
             <p className="text-gray-600 text-sm">format JSON</p>
           </div>
 
